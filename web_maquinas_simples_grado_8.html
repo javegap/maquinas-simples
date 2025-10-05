@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Máquinas Simples – Grado Octavo (Versión enriquecida)</title>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --brand-1:#0ea5e9; --brand-2:#a855f7; --brand-3:#10b981; --brand-4:#f59e0b; --brand-5:#ef4444; --brand-6:#14b8a6; --ink:#0f172a;
+    }
+    .tab-btn{ @apply px-4 py-2 rounded-full font-semibold text-white shadow transition; }
+    .tab-btn[aria-selected="true"]{ @apply ring-2 ring-white; }
+    .card{ @apply bg-white rounded-2xl shadow-lg p-6; }
+    .badge{ @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold; }
+    .pill{ @apply px-3 py-1 rounded-full text-xs font-medium; }
+    .section-title{ @apply text-2xl font-bold text-slate-800 mb-2; }
+    .sub{ @apply text-[15px] leading-6 text-slate-700; }
+    .caption{ @apply text-xs text-slate-500 mt-1; }
+    .kpi{ @apply text-lg font-extrabold; }
+    .btn{ @apply px-3 py-2 rounded-lg text-white font-semibold; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-purple-50 to-emerald-50 min-h-screen text-[--ink]">
+  <header class="bg-gradient-to-r from-sky-500 via-purple-500 to-emerald-500 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <h1 class="text-3xl md:text-4xl font-black tracking-tight">Máquinas Simples – Grado Octavo</h1>
+      <p class="mt-2 text-white/90">Explora las máquinas simples con <strong>imágenes reales</strong>, actividades <strong>interactivas con puntaje</strong> y una evaluación de 20 preguntas con retroalimentación.</p>
+      <div class="mt-4 flex gap-3 text-sm">
+        <span class="badge bg-white/20">Dificultad: Intermedia</span>
+        <span class="badge bg-white/20">Duración sugerida: 2–3 clases</span>
+      </div>
+      <div class="mt-4 bg-white/15 rounded-xl p-3 inline-flex items-center gap-4">
+        <div>Progreso total:</div>
+        <div class="w-64 bg-white/30 rounded-full h-2">
+          <div id="globalProgress" class="h-2 rounded-full bg-amber-300" style="width:0%"></div>
+        </div>
+        <div id="globalScore" class="kpi">0 / 100 pts</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <!-- Tabs -->
+    <nav class="flex flex-wrap gap-2 justify-center">
+      <button class="tab-btn" data-tab="intro" style="background:var(--brand-1)" aria-selected="true">Máquinas simples</button>
+      <button class="tab-btn" data-tab="tornillo" style="background:var(--brand-2)">El tornillo</button>
+      <button class="tab-btn" data-tab="cuna" style="background:var(--brand-3)">La cuña</button>
+      <button class="tab-btn" data-tab="plano" style="background:var(--brand-4)">Plano inclinado</button>
+      <button class="tab-btn" data-tab="polea" style="background:var(--brand-5)">La polea</button>
+      <button class="tab-btn" data-tab="palanca" style="background:var(--brand-6)">La palanca</button>
+      <button class="tab-btn" data-tab="rueda" style="background:var(--brand-1)">Rueda y eje</button>
+      <button class="tab-btn" data-tab="evaluacion" style="background:var(--brand-4)">Evaluación (20)</button>
+    </nav>
+
+    <!-- INTRO -->
+    <section id="intro" class="tab-section card">
+      <h2 class="section-title">¿Qué es una máquina simple?</h2>
+      <p class="sub mb-4">Una <strong>máquina simple</strong> es un dispositivo mecánico que cambia la magnitud o la dirección de una fuerza. Su objetivo es <em>facilitar el trabajo</em> y mejorar la eficiencia. Las seis clásicas son: <strong>palanca</strong>, <strong>rueda y eje</strong>, <strong>plano inclinado</strong>, <strong>tornillo</strong>, <strong>cuña</strong> y <strong>polea</strong>. En esta unidad verás ejemplos cotidianos y aprenderás a calcular <strong>ventaja mecánica (VM)</strong>, a reconocer <strong>pérdidas por fricción</strong> y a tomar decisiones de diseño simples.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Lever_diagram.svg/512px-Lever_diagram.svg.png" alt="Palanca real" class="w-full rounded-xl border"/>
+          <figcaption class="caption">Palanca: barra rígida apoyada en un fulcro. (Wikimedia Commons)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Block_and_tackle.svg/512px-Block_and_tackle.svg.png" alt="Sistema de poleas" class="w-full rounded-xl border"/>
+          <figcaption class="caption">Polipasto: varias poleas para multiplicar la fuerza. (Wikimedia Commons)</figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border p-4">
+          <h4 class="font-semibold">Actividad 1 (10 pts): Clasifica ejemplos reales</h4>
+          <p class="sub">Arrastra cada tarjeta a la categoría correcta. Cuando termines, pulsa <strong>Comprobar</strong>.</p>
+          <div class="mt-3 grid grid-cols-2 gap-2 text-sm" id="act1" aria-live="polite"></div>
+          <div class="mt-2 text-sm text-slate-600">Categorías: palanca, rueda, plano, tornillo, cuña, polea.</div>
+          <div class="mt-3 flex gap-2">
+            <button class="btn bg-sky-600 hover:bg-sky-700" onclick="checkAct1()">Comprobar</button>
+            <div id="act1Result" class="self-center text-sm"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border p-4">
+          <h4 class="font-semibold">Actividad 2 (5 pts): VM básica</h4>
+          <p class="sub">Si con una palanca aplicas 10 N para levantar 40 N, ¿cuál es la <strong>ventaja mecánica</strong>?</p>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="vmInput" type="number" step="0.1" class="rounded-lg border px-3 py-2 w-32" placeholder="Tu respuesta"/>
+            <button class="btn bg-emerald-600 hover:bg-emerald-700" onclick="checkVM()">Comprobar</button>
+          </div>
+          <div id="vmResult" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TORNILLO -->
+    <section id="tornillo" class="tab-section card hidden">
+      <h2 class="section-title">El tornillo: plano inclinado enrollado</h2>
+      <p class="sub mb-4">El <strong>tornillo</strong> convierte una fuerza de giro en una fuerza lineal. La <em>rosca</em> es un <strong>plano inclinado</strong> enrollado alrededor de un eje. Su desempeño depende del <strong>tipo de rosca</strong> (métrica/imperial), el <strong>paso</strong> (distancia por vuelta), el <strong>perfil</strong> (triangular, cuadrado, trapecial) y el <strong>material</strong>.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-slate-50 rounded-xl p-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Screw.svg/512px-Screw.svg.png" alt="Partes del tornillo" class="w-full rounded-lg border"/>
+          <figcaption class="caption">Partes: cabeza, vástago, rosca, punta. (Wikimedia Commons)</figcaption>
+        </figure>
+        <div>
+          <h3 class="font-semibold mb-2">Tipos de tornillos (uso común)</h3>
+          <ul class="list-disc pl-6 sub space-y-1">
+            <li><strong>Madera</strong>: rosca profunda, punta aguda, cabezas Phillips/Torx.</li>
+            <li><strong>Máquina</strong>: para metal; rosca métrica (M3, M4, M5…).</li>
+            <li><strong>Autorroscante</strong>: crea su propia rosca en plásticos/chapas.</li>
+            <li><strong>Drywall</strong>: para placas de yeso; cabeza trompeta.</li>
+            <li><strong>Tirafondos</strong>: robustos para madera y anclajes.</li>
+            <li><strong>Allen (hexagonal interno)</strong> y <strong>Torx</strong>: mejor transmisión de par.</li>
+          </ul>
+          <p class="sub mt-3"><strong>Consejo:</strong> elige el tornillo por <em>material</em>, <em>esfuerzo</em> y <em>ambiente</em> (acero inoxidable si hay humedad).</p>
+
+          <h4 class="font-semibold mt-4">Actividad 1 (8 pts): Identifica la parte</h4>
+          <p class="sub">Selecciona la <strong>rosca</strong> del tornillo.</p>
+          <div class="mt-2 space-x-2">
+            <button class="pill bg-purple-100 text-purple-700" onclick="sel(this,true)">Rosca</button>
+            <button class="pill bg-purple-100 text-purple-700" onclick="sel(this,false)">Cabeza</button>
+            <button class="pill bg-purple-100 text-purple-700" onclick="sel(this,false)">Vástago</button>
+          </div>
+          <div id="tor1" class="mt-2 text-sm"></div>
+
+          <h4 class="font-semibold mt-6">Actividad 2 (7 pts): Cálculo de vueltas</h4>
+          <p class="sub">Si el <em>paso</em> es 2 mm, ¿cuántas vueltas necesitas para avanzar 10 mm?</p>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="torCalc" type="number" class="rounded-lg border px-3 py-2 w-32" placeholder="Vueltas"/>
+            <button class="btn bg-purple-600 hover:bg-purple-700" onclick="checkTor()">Comprobar</button>
+          </div>
+          <div id="tor2" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUÑA -->
+    <section id="cuna" class="tab-section card hidden">
+      <h2 class="section-title">La cuña</h2>
+      <p class="sub mb-3">La <strong>cuña</strong> transforma una fuerza aplicada en la parte ancha en fuerzas laterales que separan o cortan. Ejemplos: hacha, formón, cincel y cuñas para fijación. Un ángulo más pequeño suele ofrecer <strong>mayor VM</strong>, pero puede desgastarse más rápido.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-slate-50 rounded-xl p-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Axe_cutting_wood.jpg/512px-Axe_cutting_wood.jpg" alt="Cuña - hacha cortando madera" class="w-full rounded-lg border"/>
+          <figcaption class="caption">El hacha usa una cuña para separar fibras. (Wikimedia Commons)</figcaption>
+        </figure>
+        <div>
+          <h4 class="font-semibold">Actividad 1 (6 pts): Uso correcto</h4>
+          <p class="sub">¿Para qué sirve una cuña?</p>
+          <div class="mt-2 space-y-2 text-sm">
+            <label class="flex items-center gap-2"><input type="radio" name="cuna1" value="A"/> Levantar cargas con ruedas</label>
+            <label class="flex items-center gap-2"><input type="radio" name="cuna1" value="B"/> Separar o cortar materiales ✔</label>
+            <label class="flex items-center gap-2"><input type="radio" name="cuna1" value="C"/> Cambiar dirección de una cuerda</label>
+          </div>
+          <button class="mt-2 btn bg-emerald-600" onclick="checkCuna1()">Comprobar</button>
+          <div id="cunaRes1" class="mt-2 text-sm"></div>
+
+          <h4 class="font-semibold mt-6">Actividad 2 (6 pts): Ángulo y VM</h4>
+          <p class="sub">Una cuña con ángulo más pequeño generalmente…</p>
+          <select id="cuna2" class="mt-2 rounded-lg border px-3 py-2 text-sm">
+            <option value="">Elige</option>
+            <option value="A">a) Ofrece menos VM</option>
+            <option value="B">b) Ofrece mayor VM ✔</option>
+            <option value="C">c) No cambia</option>
+          </select>
+          <button class="ml-2 btn bg-emerald-600" onclick="checkCuna2()">Comprobar</button>
+          <div id="cunaRes2" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANO INCLINADO -->
+    <section id="plano" class="tab-section card hidden">
+      <h2 class="section-title">Plano inclinado</h2>
+      <p class="sub mb-3">Un <strong>plano inclinado</strong> reduce la fuerza necesaria para subir un objeto a cierta altura ampliando la distancia del recorrido. La VM ideal ≈ <em>L/h</em>. En la vida real, la <strong>fricción</strong> disminuye la VM efectiva. Diseñar una rampa implica equilibrar espacio, seguridad y esfuerzo.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-slate-50 rounded-xl p-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Wheelchair_ramp.jpg/512px-Wheelchair_ramp.jpg" alt="Rampa real" class="w-full rounded-lg border"/>
+          <figcaption class="caption">Ejemplo de rampa accesible. (Wikimedia Commons)</figcaption>
+        </figure>
+        <div>
+          <h4 class="font-semibold">Actividad 1 (6 pts): Cálculo de VM</h4>
+          <p class="sub">Si L = 4 m y h = 1 m, la VM ideal es…</p>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="plano1" type="number" class="rounded-lg border px-3 py-2 w-32"/>
+            <button class="btn bg-amber-600" onclick="checkPlano1()">Comprobar</button>
+          </div>
+          <div id="planoRes1" class="mt-2 text-sm"></div>
+
+          <h4 class="font-semibold mt-6">Actividad 2 (6 pts): Reducir fricción</h4>
+          <p class="sub">Marca dos formas de reducir la fricción al usar un plano inclinado.</p>
+          <div class="mt-2 space-y-1 text-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" value="A" class="plf"/> Usar rodillos o ruedas ✔</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="B" class="plf"/> Aumentar la rugosidad</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="C" class="plf"/> Lubricar la superficie ✔</label>
+          </div>
+          <button class="mt-2 btn bg-amber-600" onclick="checkPlano2()">Comprobar</button>
+          <div id="planoRes2" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLEA -->
+    <section id="polea" class="tab-section card hidden">
+      <h2 class="section-title">La polea</h2>
+      <p class="sub mb-3">La <strong>polea</strong> es una rueda con acanaladura por donde pasa una cuerda. Una <em>polea fija</em> cambia la dirección de la fuerza; una <em>polea móvil</em> y los <em>polipastos</em> permiten multiplicarla. En elevación de cargas se eligen materiales resistentes y se considera el número de tramos que sostienen la carga.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-slate-50 rounded-xl p-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Block_and_tackle.svg/512px-Block_and_tackle.svg.png" alt="Polipasto" class="w-full rounded-lg border"/>
+          <figcaption class="caption">Polipasto con múltiples tramos. (Wikimedia Commons)</figcaption>
+        </figure>
+        <div>
+          <h4 class="font-semibold">Actividad 1 (5 pts): Dirección</h4>
+          <p class="sub">Una polea fija cambia la dirección de la fuerza. ¿Verdadero o falso?</p>
+          <select id="pol1" class="mt-2 rounded-lg border px-3 py-2 text-sm">
+            <option value="">Elige</option>
+            <option value="V">Verdadero ✔</option>
+            <option value="F">Falso</option>
+          </select>
+          <button class="ml-2 btn bg-rose-600" onclick="checkPol1()">Comprobar</button>
+          <div id="polRes1" class="mt-2 text-sm"></div>
+
+          <h4 class="font-semibold mt-6">Actividad 2 (7 pts): VM del polipasto</h4>
+          <p class="sub">En un sistema con 4 tramos de cuerda que sostienen la carga, la VM ideal es…</p>
+          <input id="pol2" type="number" class="rounded-lg border px-3 py-2 w-32"/>
+          <button class="ml-2 btn bg-rose-600" onclick="checkPol2()">Comprobar</button>
+          <div id="polRes2" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALANCA -->
+    <section id="palanca" class="tab-section card hidden">
+      <h2 class="section-title">La palanca</h2>
+      <p class="sub mb-3">La <strong>palanca</strong> es una barra rígida que gira alrededor de un punto de apoyo (fulcro). Cambiando las distancias al fulcro, podemos multiplicar la fuerza o el desplazamiento. Hay tres géneros: en el primero el fulcro está entre esfuerzo y carga; en el segundo la carga está entre esfuerzo y fulcro; en el tercero el esfuerzo está entre fulcro y carga.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-slate-50 rounded-xl p-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Lever_classes_es.svg/512px-Lever_classes_es.svg.png" alt="Tipos de palanca" class="w-full rounded-lg border"/>
+          <figcaption class="caption">Palancas de 1º, 2º y 3º género. (Wikimedia Commons)</figcaption>
+        </figure>
+        <div>
+          <h4 class="font-semibold">Actividad 1 (6 pts): Tipos de palanca</h4>
+          <p class="sub">Si el fulcro está entre esfuerzo y carga, el tipo es…</p>
+          <select id="pal1" class="mt-2 rounded-lg border px-3 py-2 text-sm">
+            <option value="">Elige</option>
+            <option value="1">Primer género ✔</option>
+            <option value="2">Segundo género</option>
+            <option value="3">Tercer género</option>
+          </select>
+          <button class="ml-2 btn bg-teal-600" onclick="checkPal1()">Comprobar</button>
+          <div id="palRes1" class="mt-2 text-sm"></div>
+
+          <h4 class="font-semibold mt-6">Actividad 2 (6 pts): Brazo de palanca</h4>
+          <p class="sub">Aumentar la distancia del esfuerzo al fulcro generalmente…</p>
+          <select id="pal2" class="mt-2 rounded-lg border px-3 py-2 text-sm">
+            <option value="">Elige</option>
+            <option value="A">a) Reduce la VM</option>
+            <option value="B">b) Aumenta la VM ✔</option>
+            <option value="C">c) No afecta la VM</option>
+          </select>
+          <button class="ml-2 btn bg-teal-600" onclick="checkPal2()">Comprobar</button>
+          <div id="palRes2" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUEDA Y EJE -->
+    <section id="rueda" class="tab-section card hidden">
+      <h2 class="section-title">Rueda y eje</h2>
+      <p class="sub mb-3"><strong>Rueda y eje</strong> reduce la fricción y transforma un esfuerzo pequeño aplicado a la rueda en un esfuerzo mayor en el eje (o viceversa). Aparece en manivelas, volantes, grifos y ruedas de vehículos. VM ideal ≈ <em>radio rueda / radio eje</em>.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-slate-50 rounded-xl p-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Bicycle_wheel_road.jpg/512px-Bicycle_wheel_road.jpg" alt="Rueda de bicicleta" class="w-full rounded-lg border"/>
+          <figcaption class="caption">Rueda con eje: ejemplo cotidiano. (Wikimedia Commons)</figcaption>
+        </figure>
+        <div>
+          <h4 class="font-semibold">Actividad 1 (6 pts): Ejemplos</h4>
+          <p class="sub">Selecciona los ejemplos que usan rueda y eje (dos correctas).</p>
+          <div class="mt-2 space-y-1 text-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" class="rxe" value="A"/> Manivela de un pozo ✔</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="rxe" value="B"/> Tijeras</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="rxe" value="C"/> Volante de automóvil ✔</label>
+          </div>
+          <button class="mt-2 btn bg-sky-600" onclick="checkRxe1()">Comprobar</button>
+          <div id="rxeRes1" class="mt-2 text-sm"></div>
+
+          <h4 class="font-semibold mt-6">Actividad 2 (6 pts): VM</h4>
+          <p class="sub">Si R=20 cm y r=5 cm, la VM ideal es…</p>
+          <input id="rxe2" type="number" class="rounded-lg border px-3 py-2 w-32"/>
+          <button class="ml-2 btn bg-sky-600" onclick="checkRxe2()">Comprobar</button>
+          <div id="rxeRes2" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVALUACIÓN -->
+    <section id="evaluacion" class="tab-section card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="section-title">Evaluación de 20 preguntas (Selección múltiple)</h2>
+        <button class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm" onclick="resetQuiz()">Reiniciar</button>
+      </div>
+      <p class="sub mb-4">Recibirás retroalimentación inmediata al enviar. Marca una opción por pregunta.</p>
+      <form id="quiz" class="space-y-4"></form>
+      <div class="mt-4">
+        <button class="px-4 py-2 bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-xl font-semibold" onclick="gradeQuiz(event)">Enviar evaluación</button>
+      </div>
+      <div id="quizResult" class="mt-4"></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-slate-500 text-sm">&copy; 2025 Aula de Tecnología – Máquinas simples (Grado 8). Imágenes educativas de Wikimedia Commons.</footer>
+
+  <script>
+    // ====== Estado global de puntaje ======
+    const MAX_POINTS = 100;
+    let scoreState = { total: 0, achieved: 0 };
+    function addPoints(p){ scoreState.achieved += p; renderGlobal(); }
+    function renderGlobal(){
+      const pct = Math.max(0, Math.min(100, Math.round(100*scoreState.achieved/MAX_POINTS)));
+      document.getElementById('globalScore').textContent = `${scoreState.achieved} / ${MAX_POINTS} pts`;
+      document.getElementById('globalProgress').style.width = pct+'%';
+    }
+
+    // ====== Tabs ======
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.tab-section');
+    tabs.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        tabs.forEach(b=>b.setAttribute('aria-selected','false'));
+        sections.forEach(s=>s.classList.add('hidden'));
+        btn.setAttribute('aria-selected','true');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+        window.scrollTo({top:0,behavior:'smooth'});
+      })
+    });
+
+    // ====== Intro: Actividad 1 (drag & drop) ======
+    const ejemplos = [
+      {t:'Rampa de carga', c:'plano'},
+      {t:'Destornillador', c:'tornillo'},
+      {t:'Hacha', c:'cuna'},
+      {t:'Polea de pozo', c:'polea'},
+      {t:'Carretilla', c:'palanca'},
+      {t:'Volante', c:'rueda'}
+    ];
+    const categorias = ['palanca','rueda','plano','tornillo','cuna','polea'];
+    const act1 = document.getElementById('act1');
+
+    function makeDroppable(el){
+      el.addEventListener('dragover',e=>{ e.preventDefault(); el.classList.add('ring','ring-sky-300'); });
+      el.addEventListener('dragleave',()=> el.classList.remove('ring','ring-sky-300'));
+      el.addEventListener('drop',e=>{ e.preventDefault(); el.classList.remove('ring','ring-sky-300'); const id=e.dataTransfer.getData('text/plain'); const chip=document.getElementById(id); if(chip) el.appendChild(chip); });
+    }
+
+    categorias.forEach(cat=>{
+      const box = document.createElement('div');
+      box.className='border rounded-xl p-3 min-h-[80px] bg-slate-50';
+      box.dataset.cat = cat;
+      box.innerHTML = `<div class=\"text-xs font-semibold mb-1 capitalize\">${cat}</div>`;
+      makeDroppable(box);
+      act1.appendChild(box);
+    });
+
+    ejemplos.forEach((e,i)=>{
+      const chip = document.createElement('div');
+      chip.id = 'chip'+i;
+      chip.textContent=e.t;
+      chip.className='m-1 text-xs px-2 py-1 rounded-full bg-sky-100 text-sky-700 cursor-move inline-block';
+      chip.dataset.cat=e.c;
+      chip.draggable = true;
+      chip.addEventListener('dragstart',ev=>{ ev.dataTransfer.setData('text/plain', chip.id); });
+      act1.appendChild(chip);
+    });
+
+    function checkAct1(){
+      const tot=ejemplos.length; let ok=0;
+      [...act1.children].forEach(box=>{
+        const cat = box.dataset.cat; if(!cat) return;
+        [...box.children].forEach(el=>{ if(el.dataset && el.dataset.cat===cat) ok++; });
+      });
+      const p = Math.round(100*ok/tot);
+      const res = document.getElementById('act1Result');
+      if(p>=66){ res.innerHTML = `<span class=\"badge bg-emerald-100 text-emerald-700\">¡Bien! ${ok}/${tot} correctas (${p}%). +10 pts</span>`; addPoints(10); }
+      else { res.innerHTML = `<span class=\"badge bg-rose-100 text-rose-700\">Revisa: ${ok}/${tot} correctas (${p}%).</span>`; }
+    }
+
+    function checkVM(){
+      const v = Number(document.getElementById('vmInput').value);
+      const res = document.getElementById('vmResult');
+      if(Math.abs(v-4)<0.01){ res.innerHTML = '<span class="badge bg-emerald-100 text-emerald-700">¡Correcto! VM = 4. +5 pts</span>'; addPoints(5); }
+      else res.innerHTML = '<span class="badge bg-amber-100 text-amber-700">Pista:</span> Divide la fuerza de salida (40 N) entre la de entrada (10 N).';
+    }
+
+    // Tornillo
+    function sel(el,correct){
+      document.querySelectorAll('#tornillo .pill').forEach(b=>b.classList.remove('ring','ring-purple-500'));
+      el.classList.add('ring','ring-purple-500');
+      document.getElementById('tor1').textContent = correct ? '¡Muy bien! La rosca es el plano inclinado.' : 'Intenta otra vez: la rosca es la parte en espiral.';
+      if(correct){ addPoints(8); }
+    }
+    function checkTor(){
+      const v = Number(document.getElementById('torCalc').value);
+      const el = document.getElementById('tor2');
+      if(v===5){ el.textContent='Correcto: 5 vueltas. +7 pts'; addPoints(7); }
+      else el.textContent='No exacto. Divide 10 mm entre 2 mm por vuelta.';
+    }
+
+    // Cuña
+    function checkCuna1(){
+      const val = (document.querySelector('input[name="cuna1"]:checked')||{}).value;
+      const ok = (val==='B');
+      document.getElementById('cunaRes1').textContent = ok ? '¡Correcto! La cuña separa o corta. +6 pts' : 'Revisa: la cuña se usa para separar/cortar.';
+      if(ok) addPoints(6);
+    }
+    function checkCuna2(){
+      const val = document.getElementById('cuna2').value;
+      const ok = (val==='B');
+      document.getElementById('cunaRes2').textContent = ok ? '¡Bien! Ángulo menor → mayor VM. +6 pts' : 'Pista: un ángulo más agudo corta mejor.';
+      if(ok) addPoints(6);
+    }
+
+    // Plano inclinado
+    function checkPlano1(){
+      const v = Number(document.getElementById('plano1').value);
+      const ok = (v===4);
+      document.getElementById('planoRes1').textContent = ok ? 'Correcto: VM=4. +6 pts' : 'Piensa: VM ≈ 4/1 = 4.';
+      if(ok) addPoints(6);
+    }
+    function checkPlano2(){
+      const vals=[...document.querySelectorAll('.plf:checked')].map(i=>i.value).sort().join('');
+      const ok = (vals==='AC');
+      document.getElementById('planoRes2').textContent = ok ? '¡Muy bien! Rodillos y lubricación reducen la fricción. +6 pts' : 'Selecciona las opciones que reduzcan el rozamiento.';
+      if(ok) addPoints(6);
+    }
+
+    // Polea
+    function checkPol1(){
+      const v = document.getElementById('pol1').value; const ok=(v==='V');
+      document.getElementById('polRes1').textContent = ok ? 'Correcto: cambia la dirección. +5 pts' : 'Revisa: la polea fija sí cambia la dirección de la fuerza.';
+      if(ok) addPoints(5);
+    }
+    function checkPol2(){
+      const v = Number(document.getElementById('pol2').value); const ok=(v===4);
+      document.getElementById('polRes2').textContent = ok ? '¡Exacto! VM ideal = 4. +7 pts' : 'Cuenta cuántos tramos de cuerda sostienen la carga.';
+      if(ok) addPoints(7);
+    }
+
+    // Palanca
+    function checkPal1(){
+      const v = document.getElementById('pal1').value; const ok=(v==='1');
+      document.getElementById('palRes1').textContent = ok ? 'Correcto: primer género. +6 pts' : 'Observa la posición del fulcro entre esfuerzo y carga.';
+      if(ok) addPoints(6);
+    }
+    function checkPal2(){
+      const v = document.getElementById('pal2').value; const ok=(v==='B');
+      document.getElementById('palRes2').textContent = ok ? 'Bien: mayor brazo → mayor VM. +6 pts' : 'Piensa en un balancín: más lejos del fulcro, menos fuerza.';
+      if(ok) addPoints(6);
+    }
+
+    // Rueda y eje
+    function checkRxe1(){
+      const vals=[...document.querySelectorAll('.rxe:checked')].map(i=>i.value).sort().join('');
+      const ok=(vals==='AC');
+      document.getElementById('rxeRes1').textContent = ok ? '¡Correcto! Manivela y volante usan rueda y eje. +6 pts' : 'Pista: busca piezas circulares que giren alrededor de un eje.';
+      if(ok) addPoints(6);
+    }
+    function checkRxe2(){
+      const v = Number(document.getElementById('rxe2').value); const ok=(v===4);
+      document.getElementById('rxeRes2').textContent = ok ? 'Correcto: 20/5=4. +6 pts' : 'Calcula radio rueda ÷ radio eje.';
+      if(ok) addPoints(6);
+    }
+
+    // ====== Evaluación (20 preguntas) ======
+    const QUESTIONS = [
+      {q:'1) Una máquina simple…', a:['a) Aumenta siempre la energía','b) Cambia fuerza o dirección ✔','c) No sirve para nada'], c:1, e:'No crean energía: ayudan a aplicarla mejor.'},
+      {q:'2) En una palanca de primer género, el fulcro está…', a:['a) Entre esfuerzo y carga ✔','b) Siempre en un extremo','c) No existe'], c:0, e:'Fulcro entre esfuerzo y carga.'},
+      {q:'3) El plano inclinado reduce…', a:['a) La altura','b) La fuerza necesaria ✔','c) El peso del objeto'], c:1, e:'Menor fuerza, más distancia.'},
+      {q:'4) La VM del plano es ~ L/h. Si L=6 y h=2, VM=', a:['a) 2','b) 3 ✔','c) 4'], c:1, e:'6/2=3.'},
+      {q:'5) Un tornillo es…', a:['a) Una cuña','b) Un plano inclinado enrollado ✔','c) Una palanca'], c:1, e:'La rosca es un plano inclinado.'},
+      {q:'6) La polea fija…', a:['a) Multiplica la fuerza','b) Cambia la dirección ✔','c) No hace nada'], c:1, e:'Tiras hacia abajo para elevar.'},
+      {q:'7) La cuña sirve para…', a:['a) Unir piezas','b) Separar o cortar ✔','c) Medir'], c:1, e:'Ej: hacha, cincel.'},
+      {q:'8) Rueda y eje reduce…', a:['a) La fricción ✔','b) La masa','c) La altura'], c:0, e:'Rodar > deslizar.'},
+      {q:'9) En palanca de segundo género, la carga está…', a:['a) Entre esfuerzo y fulcro ✔','b) En el esfuerzo','c) En el fulcro'], c:0, e:'Ej: carretilla.'},
+      {q:'10) Aumentar el brazo del esfuerzo…', a:['a) Disminuye la VM','b) No afecta','c) Aumenta la VM ✔'], c:2, e:'Más distancia = menos fuerza.'},
+      {q:'11) En un polipasto con 3 tramos, VM ideal ≈', a:['a) 2','b) 3 ✔','c) 6'], c:1, e:'Tramos que sostienen la carga.'},
+      {q:'12) El tornillo transforma movimiento…', a:['a) Lineal a rotación','b) Rotación a lineal ✔','c) Vibración a calor'], c:1, e:'Al girar, avanza.'},
+      {q:'13) La fricción suele…', a:['a) Aumentar la eficiencia','b) Reducir la eficiencia ✔','c) No influir'], c:1, e:'Pérdidas en calor.'},
+      {q:'14) VM = 60/15 =', a:['a) 3','b) 4 ✔','c) 45'], c:1, e:'60/15 = 4.'},
+      {q:'15) Una rampa más larga con la misma altura…', a:['a) Mayor VM ✔','b) Menor VM','c) Igual VM'], c:0, e:'L/h aumenta si L crece.'},
+      {q:'16) Un destapador es palanca de…', a:['a) Primer género','b) Segundo género ✔','c) Tercer género'], c:1, e:'Fulcro en el borde.'},
+      {q:'17) Unas tijeras son…', a:['a) Palancas dobles ✔','b) Rueda y eje','c) Cuñas'], c:0, e:'Fulcro en el tornillo.'},
+      {q:'18) El eje de bicicleta con su rueda es…', a:['a) Plano inclinado','b) Rueda y eje ✔','c) Palanca'], c:1, e:'Rueda grande + eje pequeño.'},
+      {q:'19) Un hacha combina…', a:['a) Palanca y rueda','b) Cuña ✔','c) Polea'], c:1, e:'La hoja es cuña.'},
+      {q:'20) Una polea móvil…', a:['a) Solo cambia dirección','b) Aumenta la fuerza ✔','c) Aumenta la fricción'], c:1, e:'VM ≈ 2.'}
+    ];
+
+    function buildQuiz(){
+      const form = document.getElementById('quiz');
+      form.innerHTML='';
+      QUESTIONS.forEach((it,idx)=>{
+        const field = document.createElement('fieldset');
+        field.className = 'border rounded-xl p-4 bg-white';
+        field.innerHTML = `
+          <legend class=\"font-semibold mb-1\">${it.q}</legend>
+          <div class=\"space-y-1 text-sm\">
+            ${it.a.map((opt,i)=>`<label class='flex items-center gap-2'><input type='radio' name='q${idx}' value='${i}'/> ${opt}</label>`).join('')}
+          </div>
+          <div id='exp${idx}' class='mt-2 text-sm text-slate-600 hidden'>${it.e}</div>
+        `;
+        form.appendChild(field);
+      });
+    }
+    buildQuiz();
+
+    function gradeQuiz(e){
+      e.preventDefault();
+      let score=0; const out=[];
+      QUESTIONS.forEach((it,idx)=>{
+        const sel = document.querySelector(`input[name='q${idx}']:checked`);
+        const chosen = sel? Number(sel.value) : -1;
+        const correct = it.c;
+        const field = sel ? sel.closest('fieldset') : document.getElementById('quiz').children[idx];
+        const exp = document.getElementById(`exp${idx}`);
+        if(chosen===correct){ score++; field.classList.remove('border-rose-300'); field.classList.add('border-emerald-300'); }
+        else{ field.classList.remove('border-emerald-300'); field.classList.add('border-rose-300'); }
+        exp.classList.remove('hidden');
+        out.push({n:idx+1,ok:chosen===correct,chosen,correct});
+      });
+      const pct = Math.round(100*score/QUESTIONS.length);
+      const box = document.getElementById('quizResult');
+      const level = pct>=90? 'Excelente 🌟': pct>=70? 'Bien 👍': pct>=50? 'Básico 🙂': 'Inicial 💡';
+      const mistakes = out.filter(x=>!x.ok).map(x=>`<li>Pregunta ${x.n}: respuesta correcta → <strong>${['A','B','C'][QUESTIONS[x.n-1].c]}</strong></li>`).join('')||'<li>¡Sin errores!</li>';
+      box.innerHTML = `
+        <div class=\"bg-gradient-to-r from-fuchsia-50 to-indigo-50 border rounded-2xl p-5\">
+          <p class=\"text-lg font-bold\">Resultado: ${score}/20 (${pct}%) – Nivel: <span class=\"text-indigo-700\">${level}</span></p>
+          <div class=\"mt-2\">
+            <span class=\"badge bg-emerald-100 text-emerald-700\">Aciertos: ${score}</span>
+            <span class=\"badge bg-rose-100 text-rose-700 ml-2\">Errores: ${20-score}</span>
+          </div>
+          <h4 class=\"mt-3 font-semibold\">Correcciones rápidas</h4>
+          <ul class=\"list-disc pl-5 text-sm\">${mistakes}</ul>
+          <p class=\"mt-3 text-sm text-slate-600\">Consejo: vuelve a las pestañas de contenido y repasa los temas con más errores. ¡Luego intenta de nuevo!</p>
+        </div>`;
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    }
+
+    function resetQuiz(){ buildQuiz(); document.getElementById('quizResult').innerHTML=''; }
+  </script>
+</body>
+</html>
